@@ -98,7 +98,7 @@ static int netconf_state_handler(struct crtx_event *event, void *userdata, void 
 	return 0;
 }
 
-int crtx_libnl_msg2dict(struct nl_msg *msg, void *arg) {
+static int libnl_msg2dict(struct nl_msg *msg, void *arg) {
 	struct crtx_netconf_listener *netconf_lstnr;
 	struct crtx_dict *dict;
 	struct crtx_event *event;
@@ -131,7 +131,7 @@ int crtx_libnl_msg2dict(struct nl_msg *msg, void *arg) {
 	return NL_OK;
 }
 
-int crtx_libnl_msg_end(struct nl_msg *msg, void *arg) {
+static int libnl_msg_end(struct nl_msg *msg, void *arg) {
 	struct crtx_netconf_listener *netconf_lstnr;
 	int r;
 	struct crtx_event *event;
@@ -166,8 +166,8 @@ int crtx_libnl_msg_end(struct nl_msg *msg, void *arg) {
 }
 
 static struct crtx_libnl_callback libnl_callbacks[] = {
-	{ NL_CB_VALID, NL_CB_CUSTOM, crtx_libnl_msg2dict, 0},
-	{ NL_CB_FINISH, NL_CB_CUSTOM, crtx_libnl_msg_end, 0},
+	{ NL_CB_VALID, NL_CB_CUSTOM, libnl_msg2dict, 0},
+	{ NL_CB_FINISH, NL_CB_CUSTOM, libnl_msg_end, 0},
 	{ 0 },
 };
 
