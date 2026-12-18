@@ -528,7 +528,7 @@ static const char *eventDetailToString(int event, int detail) {
 			case VIR_DOMAIN_EVENT_STARTED_WAKEUP:
 				ret = "Wakeup";
 				break;
-#if LIBVIR_CHECK_VERSION(11,0,0)
+#if LIBVIR_CHECK_VERSION(11,4,0)
 			case VIR_DOMAIN_EVENT_STARTED_RECREATED:
 				ret = "Recreated";
 				break;
@@ -566,7 +566,7 @@ static const char *eventDetailToString(int event, int detail) {
 				ret = "Suspended postcopy failed";
 				break;
 #endif
-#if LIBVIR_CHECK_VERSION(11,0,0)
+#if LIBVIR_CHECK_VERSION(11,4,0)
 			case VIR_DOMAIN_EVENT_SUSPENDED_GUEST_SHUTDOWN:
 				ret = "Guest shutdown";
 				break;
@@ -619,7 +619,7 @@ static const char *eventDetailToString(int event, int detail) {
 			case VIR_DOMAIN_EVENT_STOPPED_FROM_SNAPSHOT:
 				ret = "From snapshot";
 				break;
-#if LIBVIR_CHECK_VERSION(11,0,0)
+#if LIBVIR_CHECK_VERSION(11,4,0)
 			case VIR_DOMAIN_EVENT_STOPPED_RECREATED:
 				ret = "Recreated";
 				break;
